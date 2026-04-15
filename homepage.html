@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BSIT Student Grading System</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 5px;
+    margin: 5px;
+    width: 120px;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: #333;
+    color: white;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+</style>
+</head>
+
+<body>
+
+<h2>BSIT STUDENTS GRADING SYSTEM</h2>
+
+<div class="container">
+    <input type="text" id="name" placeholder="Name">
+    <input type="number" id="quiz" placeholder="Quiz">
+    <input type="number" id="lab" placeholder="Laboratory">
+    <input type="number" id="assign" placeholder="Assignment">
+    <input type="number" id="att" placeholder="Attendance">
+    <input type="number" id="exam" placeholder="Major Exam">
+    <br>
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="calculateAll()">Calculate All Grades</button>
+</div>
+
+<table id="gradeTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Quiz (20%)</th>
+            <th>Laboratory (30%)</th>
+            <th>Assignment (10%)</th>
+            <th>Attendance (10%)</th>
+            <th>Major Exam (30%)</th>
+            <th>Final Grade</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+<script>
+function computeGrade(q, l, a, at, e) {
+    return (q * 0.20) + (l * 0.30) + (a * 0.10) + (at * 0.10) + (e * 0.30);
+}
+
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let quiz = parseFloat(document.getElementById("quiz").value) || 0;
+    let lab = parseFloat(document.getElementById("lab").value) || 0;
+    let assign = parseFloat(document.getElementById("assign").value) || 0;
+    let att = parseFloat(document.getElementById("att").value) || 0;
+    let exam = parseFloat(document.getElementById("exam").value) || 0;
+
+    if (name === "") {
+        alert("Please enter student name");
+        return;
+    }
+
+    let table = document.getElementById("gradeTable").getElementsByTagName('tbody')[0];
+    let row = table.insertRow();
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${quiz}</td>
+        <td>${lab}</td>
+        <td>${assign}</td>
+        <td>${att}</td>
+        <td>${exam}</td>
+        <td class="grade">-</td>
+    `;
+
+    clearInputs();
+}
+
+function calculateAll() {
+    let rows = document.querySelectorAll("#gradeTable tbody tr");
+
+    rows.forEach(row => {
+        let cells = row.getElementsByTagName("td");
+
+        let quiz = parseFloat(cells[1].innerText);
+        let lab = parseFloat(cells[2].innerText);
+        let assign = parseFloat(cells[3].innerText);
+        let att = parseFloat(cells[4].innerText);
+        let exam = parseFloat(cells[5].innerText);
+
+        let grade = computeGrade(quiz, lab, assign, att, exam);
+        cells[6].innerText = grade.toFixed(2);
+    });
+}
+
+function deleteRow(btn) {
+    let row = btn.parentNode.parentNode;
+    row.parentNode.removeChild(row);
+}
+
+function clearInputs() {
+    document.getElementById("name").value = "";
+    document.getElementById("quiz").value = "";
+    document.getElementById("lab").value = "";
+    document.getElementById("assign").value = "";
+    document.getElementById("att").value = "";
+    document.getElementById("exam").value = "";
+}
+</script>
+
+</body>
+</html>
